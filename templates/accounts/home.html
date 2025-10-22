@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Healthcare System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">
+                <i class="fas fa-heartbeat me-3"></i>Welcome to Healthcare System
+            </h1>
+            <p class="lead">Your trusted platform for patient and doctor management</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-injured fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">For Patients</h4>
+                        <p class="card-text">Access your personal dashboard, manage your health records, and connect with healthcare providers.</p>
+                        <a href="{% url 'signup' %}" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up as Patient
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-md fa-3x text-success mb-3"></i>
+                        <h4 class="card-title">For Doctors</h4>
+                        <p class="card-text">Manage your practice, access patient information, and provide quality healthcare services.</p>
+                        <a href="{% url 'signup' %}" class="btn btn-success">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up as Doctor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <p class="text-muted">Already have an account?</p>
+            <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                <i class="fas fa-sign-in-alt me-2"></i>Login
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

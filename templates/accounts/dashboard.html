@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user_type }} Dashboard - Healthcare System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card {% if user.user_type == 'patient' %}patient-card{% else %}doctor-card{% endif %} mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" alt="Profile Picture" class="profile-picture">
+                        {% else %}
+                            <div class="profile-picture bg-light d-flex align-items-center justify-content-center">
+                                <i class="fas fa-user fa-2x text-muted"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-10">
+                        <h2 class="mb-1">Welcome, {{ user.get_full_name }}!</h2>
+                        <p class="mb-0">
+                            <i class="fas fa-user-tag me-2"></i>{{ user_type }} Account
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-user me-2"></i>Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4"><strong>First Name:</strong></div>
+                    <div class="col-sm-8">{{ user.first_name }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>Last Name:</strong></div>
+                    <div class="col-sm-8">{{ user.last_name }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>Username:</strong></div>
+                    <div class="col-sm-8">{{ user.username }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>Email:</strong></div>
+                    <div class="col-sm-8">{{ user.email }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>Account Type:</strong></div>
+                    <div class="col-sm-8">
+                        <span class="badge {% if user.user_type == 'patient' %}bg-info{% else %}bg-success{% endif %}">
+                            {{ user_type }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-map-marker-alt me-2"></i>Address Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4"><strong>Address:</strong></div>
+                    <div class="col-sm-8">{{ user.address_line1 }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>City:</strong></div>
+                    <div class="col-sm-8">{{ user.city }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>State:</strong></div>
+                    <div class="col-sm-8">{{ user.state }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4"><strong>Pincode:</strong></div>
+                    <div class="col-sm-8">{{ user.pincode }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    {% if user.user_type == 'patient' %}
+                        Patient Dashboard
+                    {% else %}
+                        Doctor Dashboard
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if user.user_type == 'patient' %}
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar-check fa-2x text-primary mb-2"></i>
+                                    <h6>Appointments</h6>
+                                    <p class="text-muted">Schedule and manage your appointments</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-medical fa-2x text-success mb-2"></i>
+                                    <h6>Medical Records</h6>
+                                    <p class="text-muted">View your medical history and reports</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-user-md fa-2x text-info mb-2"></i>
+                                    <h6>Find Doctors</h6>
+                                    <p class="text-muted">Search and connect with healthcare providers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                                    <h6>Patients</h6>
+                                    <p class="text-muted">Manage your patient list and records</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar-alt fa-2x text-success mb-2"></i>
+                                    <h6>Schedule</h6>
+                                    <p class="text-muted">Manage your appointment schedule</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                                    <h6>Analytics</h6>
+                                    <p class="text-muted">View practice analytics and insights</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
